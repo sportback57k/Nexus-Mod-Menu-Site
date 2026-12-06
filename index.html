@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Télécharger Nexus Mod Menu · Mac et Windows</title>
+  <meta name="description" content="Télécharge Nexus Mod Menu pour Mac (DMG universel) ou Windows (zip), dans la version de ton choix.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.png">
+  <style>
+    :root {
+      --bg: #080808; --surface: #111; --surface-2: #191919; --surface-3: #222; --line: rgb(255 255 255 / 9%); --line-2: rgb(255 255 255 / 16%);
+      --text: #f1f1f1; --text-2: #b7b7b7; --text-3: #8a8a8a; --red: #e0322b;
+      --max: 980px; --gutter: clamp(1.25rem, 4vw, 3rem);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .brand img { width: 36px; height: 36px; }
+    .brand strong { display: block; letter-spacing: .12em; font-size: 1rem; line-height: 1; }
+    .brand span span { display: block; letter-spacing: .28em; font-size: .6rem; color: var(--text-2); margin-top: .2rem; }
+    .nav nav { display: flex; gap: 1.4rem; font-size: .92rem; color: var(--text-2); }
+    .nav nav a { text-decoration: none; }
+    .nav nav a:hover { color: var(--text); }
+
+    .hero { padding-block: clamp(3rem, 9vw, 6rem) clamp(2.5rem, 6vw, 4rem); text-align: center; }
+    .hero img { width: 112px; height: 112px; filter: drop-shadow(0 12px 40px rgb(224 50 43 / 25%)); }
+    h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.08; letter-spacing: -.02em; margin: 1.2rem 0 .6rem; }
+    .lead { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--text-2); max-width: 52ch; margin: 0 auto 2rem; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+    .btn { display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.4rem; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line-2); background: var(--surface); transition: transform .15s, background .15s; cursor: pointer; font-size: 1rem; color: var(--text); }
+    .btn:hover { transform: translateY(-1px); background: var(--surface-2); }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn.primary:hover { background: #fff; }
+    .btn svg { width: 1.15rem; height: 1.15rem; flex: none; }
+    .btn small { font-weight: 500; opacity: .65; font-size: .82rem; }
+    .btn[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+    .meta { margin-top: 1rem; color: var(--text-3); font-size: .88rem; min-height: 1.4em; }
+
+    section { padding-block: clamp(2.5rem, 7vw, 4rem); border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.01em; margin: 0 0 .4rem; }
+    .sub { color: var(--text-2); margin: 0 0 1.8rem; }
+
+    .picker { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-bottom: 1.4rem; }
+    .picker label { color: var(--text-2); font-size: .95rem; }
+    select { appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7b7b7' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center / 1rem; color: var(--text); border: 1px solid var(--line-2); border-radius: 10px; padding: .65rem 2.4rem .65rem 1rem; font: inherit; min-width: 16rem; cursor: pointer; }
+    select:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    .release { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.5rem; }
+    .release-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .9rem; margin-bottom: 1rem; }
+    .release-head h3 { margin: 0; font-size: 1.25rem; }
+    .tag { font-size: .75rem; letter-spacing: .04em; border: 1px solid var(--line-2); border-radius: 999px; padding: .1rem .6rem; color: var(--text-2); }
+    .tag.latest { border-color: rgb(224 50 43 / 60%); color: #ff8a84; }
+    .date { color: var(--text-3); font-size: .9rem; }
+    .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
+    .dl { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; transition: border-color .15s, background .15s; }
+    .dl:hover { border-color: var(--line-2); background: var(--surface-3); }
+    .dl svg { width: 1.8rem; height: 1.8rem; flex: none; }
+    .dl b { display: block; }
+    .dl span { color: var(--text-3); font-size: .85rem; }
+    .dl.missing { opacity: .45; pointer-events: none; }
+    .notes { color: var(--text-2); font-size: .95rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+    .notes p { margin: .4rem 0; }
+    .notes ul { margin: .4rem 0; padding-left: 1.2rem; }
+    .notes code { background: var(--surface-3); padding: .05rem .35rem; border-radius: 5px; font-size: .9em; }
+    .extra { margin-top: 1rem; font-size: .88rem; color: var(--text-3); }
+    .status { color: var(--text-2); }
+    .status.error { color: #ff8a84; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+    .card h3 { margin: 0 0 .6rem; display: flex; align-items: center; gap: .5rem; }
+    .card h3 svg { width: 1.2rem; height: 1.2rem; }
+    .card ol { margin: 0; padding-left: 1.2rem; color: var(--text-2); font-size: .95rem; }
+    .card li { margin-bottom: .45rem; }
+    .card code { background: var(--surface-3); padding: .1rem .35rem; border-radius: 5px; font-size: .85em; word-break: break-all; }
+    .note { color: var(--text-3); font-size: .9rem; margin-top: 1.2rem; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 2rem 2.5rem; color: var(--text-3); font-size: .85rem; }
+    footer p { margin: .3rem 0; max-width: 80ch; }
+
+    @media (max-width: 640px) { .nav nav { display: none; } select { min-width: 0; width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .btn, .dl { transition: none; } .btn:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71s1.71.71 2.88.69c1.19-.02 1.94-1.08 2.66-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.32-3.55ZM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23Z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.4 4.36 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.36z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="" width="36" height="36">
+        <span><strong>NEXUS</strong><span>MOD MENU</span></span>
+      </a>
+      <nav aria-label="Navigation">
+        <a href="#versions">Versions</a>
+        <a href="#installer">Installer</a>
+        <a href="https://github.com/sportback57k/Nexus-Mod-Menu">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <img src="icon.png" alt="" width="112" height="112">
+      <h1>Télécharger Nexus Mod Menu</h1>
+      <p class="lead">L’éditeur de sauvegardes GTA VI pour PS5, sans jailbreak. Une vraie app pour Mac et Windows, qui s’ouvre dans sa propre fenêtre.</p>
+      <div class="actions" id="hero-actions">
+        <a class="btn primary" id="hero-main" href="https://github.com/sportback57k/Nexus-Mod-Menu/releases/latest">
+          <svg aria-hidden="true"><use href="#i-down"/></svg><span>Télécharger la dernière version</span>
+        </a>
+        <a class="btn" id="hero-other" href="#versions" hidden></a>
+      </div>
+      <p class="meta" id="hero-meta" aria-live="polite"></p>
+    </div>
+
+    <section id="versions">
+      <div class="wrap">
+        <h2>Choisis ta version</h2>
+        <p class="sub">La dernière version est conseillée. Les anciennes restent disponibles si tu en as besoin.</p>
+        <div class="picker">
+          <label for="version">Version</label>
+          <select id="version" disabled><option>Chargement…</option></select>
+        </div>
+        <div id="release" class="release" aria-live="polite">
+          <p class="status">Chargement des versions…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="installer">
+      <div class="wrap">
+        <h2>Installer</h2>
+        <p class="sub">Rien d’autre à installer : Python et tout ce qu’il faut sont inclus dans l’app.</p>
+        <div class="grid">
+          <div class="card">
+            <h3><svg aria-hidden="true"><use href="#i-apple"/></svg>Mac</h3>
+            <ol>
+              <li>Ouvre le fichier <b>.dmg</b> et glisse <b>Nexus Mod Menu</b> sur le dossier <b>Applications</b>.</li>
+              <li>La première fois, macOS bloque l’app : ouvre <b>Réglages Système → Confidentialité et sécurité</b> et clique sur <b>Ouvrir quand même</b>.</li>
+              <li>Autorise l’accès au <b>réseau local</b> quand macOS le demande.</li>
+            </ol>
+            <p class="note">Une seule app pour les Mac Intel et Apple (M1 à M4), macOS 11 ou plus récent. Si macOS dit que l’app est endommagée, tape dans le Terminal : <code>xattr -dr com.apple.quarantine "/Applications/Nexus Mod Menu.app"</code></p>
+          </div>
+          <div class="card">
+            <h3><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows</h3>
+            <ol>
+              <li>Fais clic droit sur le <b>.zip</b> → <b>Extraire tout…</b></li>
+              <li>Dans le dossier, lance <b>Nexus Mod Menu.exe</b>. Si SmartScreen apparaît : <b>Informations complémentaires → Exécuter quand même</b>.</li>
+              <li>Autorise l’app sur les <b>réseaux privés</b> quand le pare-feu le demande.</li>
+            </ol>
+            <p class="note">Windows 10 et 11, 64 bits. La fenêtre utilise Microsoft Edge WebView2, déjà présent sur Windows à jour.</p>
+          </div>
+        </div>
+        <p class="note">Ton ordinateur et ta PS5 doivent être sur la même box. Le guide complet est dans le <a href="https://github.com/sportback57k/Nexus-Mod-Menu#readme">README</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Nexus Mod Menu est un outil fait par la communauté. Il n’est ni créé, ni approuvé, ni soutenu par Rockstar Games ou Take-Two Interactive. Il ne concerne que le mode histoire. Modifier une sauvegarde se fait à tes risques : garde toujours une copie de tes originaux.</p>
+      <p>Logiciel libre sous licence GNU GPL v3, basé sur <a href="https://github.com/NotHGM/save-garage">Save Garage</a> de NotHGM.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    const REPO = 'sportback57k/Nexus-Mod-Menu';
+    const PAGE = 'https://github.com/' + REPO + '/releases';
+    const API = 'https://api.github.com/repos/' + REPO + '/releases?per_page=50';
+    const CACHE_KEY = 'nmm-releases-v1', CACHE_MS = 10 * 60 * 1000;
+    const $ = s => document.querySelector(s);
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const size = n => n >= 1e6 ? (n / 1e6).toFixed(0) + ' Mo' : Math.max(1, Math.round(n / 1e3)) + ' Ko';
+    const date = s => new Date(s).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+    const ver = r => (r.tag_name || '').replace(/^v/i, '');
+
+    // which system this visitor is on
+    function system() {
+      const p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + navigator.userAgent;
+      if (/iPhone|iPad|iPod|Android/i.test(p)) return 'mobile';
+      if (/Mac/i.test(p)) return 'mac';
+      if (/Win/i.test(p)) return 'windows';
+      return 'other';
+    }
+
+    // the Mac and Windows files of a version, whatever they were named
+    function files(r) {
+      const a = r.assets || [];
+      const mac = a.find(x => /\.dmg$/i.test(x.name)) || a.find(x => /mac/i.test(x.name) && /\.zip$/i.test(x.name));
+      const win = a.find(x => /win/i.test(x.name) && /\.(zip|exe|msi)$/i.test(x.name));
+      const sums = a.find(x => /sha256/i.test(x.name));
+      return {mac, win, sums};
+    }
+
+    // release notes: a small, safe subset of Markdown (bold, code, links, lists, paragraphs)
+    function notes(md) {
+      if (!md || !md.trim()) return '';
+      const inline = s => esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+      let html = '', list = false;
+      for (const line of md.replace(/\r/g, '').split('\n')) {
+        const li = /^\s*[-*]\s+(.*)$/.exec(line);
+        if (li) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + inline(li[1]) + '</li>'; continue; }
+        if (list) { html += '</ul>'; list = false; }
+        if (line.trim()) html += '<p>' + inline(line.replace(/^#+\s*/, '')) + '</p>';
+      }
+      return html + (list ? '</ul>' : '');
+    }
+
+    const DL = (kind, file) => {
+      const mac = kind === 'mac';
+      const label = mac ? 'Mac' : 'Windows';
+      const what = mac ? 'DMG · Intel et Apple' : 'Zip · 64 bits';
+      if (!file) return `<span class="dl missing"><svg aria-hidden="true"><use href="#i-${mac ? 'apple' : 'windows'}"/></svg><span><b>${label}</b><span>Pas disponible pour cette version</span></span></span>`;
+      return `<a class="dl" href="${esc(file.browser_download_url)}"><svg aria-hidden="true"><use href="#i-${mac ? 'apple' : 'windows'}"/></svg><span><b>Télécharger pour ${label}</b><span>${what} · ${size(file.size)}</span></span></a>`;
+    };
+
+    function showRelease(list, i) {
+      const r = list[i], f = files(r);
+      $('#release').innerHTML = `
+        <div class="release-head">
+          <h3>Version ${esc(ver(r))}</h3>
+          ${i === 0 ? '<span class="tag latest">Dernière version</span>' : ''}
+          ${r.prerelease ? '<span class="tag">Préversion</span>' : ''}
+          <span class="date">${esc(date(r.published_at))}</span>
+        </div>
+        <div class="downloads">${DL('mac', f.mac)}${DL('windows', f.win)}</div>
+        ${notes(r.body) ? `<div class="notes">${notes(r.body)}</div>` : ''}
+        <p class="extra">${f.sums ? `<a href="${esc(f.sums.browser_download_url)}">Empreintes SHA-256</a> · ` : ''}<a href="${esc(r.html_url)}">Voir cette version sur GitHub</a></p>`;
+    }
+
+    function hero(list) {
+      const latest = list.find(r => !r.prerelease) || list[0];
+      const f = files(latest), sys = system();
+      const main = $('#hero-main'), other = $('#hero-other');
+      const set = (el, file, kind) => {
+        el.href = file.browser_download_url;
+        el.innerHTML = `<svg aria-hidden="true"><use href="#i-${kind === 'mac' ? 'apple' : 'windows'}"/></svg><span>Télécharger pour ${kind === 'mac' ? 'Mac' : 'Windows'}</span><small>${size(file.size)}</small>`;
+      };
+      if (sys === 'windows' && f.win) {
+        set(main, f.win, 'windows');
+        if (f.mac) { set(other, f.mac, 'mac'); other.hidden = false; }
+      } else if (f.mac && (sys === 'mac' || !f.win)) {
+        set(main, f.mac, 'mac');
+        if (f.win) { set(other, f.win, 'windows'); other.hidden = false; }
+      } else if (f.mac && f.win) {             // unknown system: both, side by side
+        set(main, f.mac, 'mac'); set(other, f.win, 'windows');
+        other.className = 'btn primary'; other.hidden = false;
+      }
+      $('#hero-meta').textContent = `Version ${ver(latest)} · ${date(latest.published_at)}`
+        + (sys === 'mobile' ? ' · Nexus Mod Menu s’installe sur un ordinateur (Mac ou Windows), pas sur un téléphone.' : '');
+    }
+
+    function render(list) {
+      list = list.filter(r => !r.draft).sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+      if (!list.length) { fail('Aucune version publiée pour le moment.'); return; }
+      const sel = $('#version');
+      sel.innerHTML = list.map((r, i) => `<option value="${i}">${esc(ver(r))}${i === 0 ? ' (dernière version)' : ''} · ${esc(date(r.published_at))}</option>`).join('');
+      sel.disabled = false;
+      const wanted = new URLSearchParams(location.search).get('v');
+      const start = Math.max(0, list.findIndex(r => wanted && ver(r) === wanted.replace(/^v/i, '')));
+      sel.value = String(start);
+      sel.onchange = () => {
+        const i = +sel.value; showRelease(list, i);
+        const u = new URL(location.href);
+        if (i === 0) u.searchParams.delete('v'); else u.searchParams.set('v', ver(list[i]));
+        history.replaceState(null, '', u);
+      };
+      showRelease(list, start);
+      hero(list);
+    }
+
+    // GitHub refused or is unreachable: the latest version's files keep fixed names, so link to them directly
+    function fail(msg) {
+      const latest = 'https://github.com/' + REPO + '/releases/latest/download/';
+      $('#version').innerHTML = '<option>Dernière version</option>';
+      $('#release').innerHTML = `
+        <p class="status error">${esc(msg)}</p>
+        <div class="downloads">
+          <a class="dl" href="${latest}NexusModMenu-macos-universal.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><b>Télécharger pour Mac</b><span>Dernière version · DMG</span></span></a>
+          <a class="dl" href="${latest}NexusModMenu-windows-x64.zip"><svg aria-hidden="true"><use href="#i-windows"/></svg><span><b>Télécharger pour Windows</b><span>Dernière version · Zip</span></span></a>
+        </div>
+        <p class="extra"><a href="${PAGE}">Toutes les versions sur GitHub</a></p>`;
+    }
+
+    async function load() {
+      try {
+        const c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+        if (c && Date.now() - c.t < CACHE_MS) return c.d;
+      } catch (e) { /* no storage */ }
+      const r = await fetch(API, {headers: {Accept: 'application/vnd.github+json'}});
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'limit' : 'http ' + r.status);
+      const d = await r.json();
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({t: Date.now(), d})); } catch (e) { /* full or private */ }
+      return d;
+    }
+
+    load().then(render).catch(e => fail(e.message === 'limit'
+      ? 'GitHub limite les demandes pour le moment, la liste des versions n’a pas pu être chargée. Voici la dernière version :'
+      : 'La liste des versions n’a pas pu être chargée. Voici la dernière version :'));
+  })();
+  </script>
+</body>
+</html>
