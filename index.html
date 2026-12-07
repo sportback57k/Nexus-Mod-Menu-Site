@@ -106,6 +106,7 @@
     .sub { color: var(--text-2); margin: 0 0 2rem; max-width: 60ch; }
 
     /* versions */
+    .picker[hidden] { display: none; }
     .picker { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-bottom: 1.2rem; }
     .picker label { font-family: var(--mono); color: var(--text-3); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
     select { appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a9a9' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center / 1rem; color: var(--text); border: 1px solid var(--line-2); border-radius: var(--r); padding: .65rem 2.4rem .65rem 1rem; font: .9rem var(--mono); min-width: 18rem; cursor: pointer; transition: border-color .2s; }
@@ -208,7 +209,7 @@
         <span><strong>NEXUS</strong><small>MOD MENU</small></span>
       </a>
       <nav aria-label="Navigation">
-        <a href="#versions">Versions</a>
+        <a href="#versions">Télécharger</a>
         <a href="#securite">Sécurité</a>
         <a href="#installer">Installer</a>
         <a class="gh" href="https://github.com/sportback57k/Nexus-Mod-Menu">GitHub ↗</a>
@@ -244,10 +245,10 @@
 
     <section id="versions">
       <div class="wrap">
-        <div class="label reveal">01 / Versions</div>
-        <h2 class="reveal">Choisis ta version</h2>
-        <p class="sub reveal">La dernière version est conseillée. Les anciennes restent disponibles si tu en as besoin.</p>
-        <div class="picker reveal">
+        <div class="label reveal">01 / Télécharger</div>
+        <h2 class="reveal">Dernière version</h2>
+        <p class="sub reveal">Une seule version est proposée : la plus récente, signée et vérifiée. Une fois installée, l’app se met à jour toute seule.</p>
+        <div class="picker reveal" id="picker">
           <label for="version">Version</label>
           <select id="version" disabled><option>Chargement…</option></select>
         </div>
@@ -420,6 +421,7 @@
       const sel = $('#version');
       sel.innerHTML = list.map((r, i) => `<option value="${i}">${esc(ver(r))}${i === 0 ? ' (dernière version)' : ''} · ${esc(date(r.published_at))}</option>`).join('');
       sel.disabled = false;
+      $('#picker').hidden = list.length < 2;   // only the newest version is kept on GitHub: no choice to make
       const wanted = new URLSearchParams(location.search).get('v');
       const start = Math.max(0, list.findIndex(r => wanted && ver(r) === wanted.replace(/^v/i, '')));
       sel.value = String(start);
@@ -443,7 +445,7 @@
           <a class="dl" href="${latest}NexusModMenu-macos-universal.dmg"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><b>Télécharger pour Mac</b><span>dernière version · dmg</span></span>${ARROW}</a>
           <a class="dl" href="${latest}NexusModMenu-windows-x64.zip"><svg aria-hidden="true"><use href="#i-windows"/></svg><span><b>Télécharger pour Windows</b><span>dernière version · zip</span></span>${ARROW}</a>
         </div>
-        <p class="extra"><a href="${PAGE}">toutes les versions sur GitHub ↗</a></p>`;
+        <p class="extra"><a href="${PAGE}">voir sur GitHub ↗</a></p>`;
     }
 
     async function load() {
